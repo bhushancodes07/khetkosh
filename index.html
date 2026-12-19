@@ -1,136 +1,579 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KhetKosh – Agricultural Residue Marketplace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>KhetKosh – Agricultural Residue Marketplace</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Roboto+Slab:wght@400;600;700&display=swap">
+        <link rel="stylesheet" href="style.css">
+        <script>document.documentElement.classList.add('js')</script>
+        <style>
+                .hero-layout {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr);
+                        align-items: center;
+                        gap: clamp(24px, 5vw, 64px);
+                }
+
+                .hero-copy {
+                        min-width: 0;
+                }
+
+                .hero-image-frame {
+                        position: relative;
+                        min-height: 300px;
+                        height: clamp(280px, 34vw, 440px);
+                        overflow: hidden;
+                        border-radius: 26px;
+                        background: linear-gradient(145deg, #e4efdc, #c9ddc1);
+                        box-shadow: 0 18px 45px rgba(26, 57, 35, .14);
+                }
+
+                .hero-image-frame img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                }
+
+                .hero-image-placeholder {
+                        position: absolute;
+                        inset: 0;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 10px;
+                        color: #31543a;
+                        text-align: center;
+                        padding: 24px;
+                }
+
+                .hero-image-placeholder span {
+                        font-size: 3.5rem;
+                }
+
+                .hero-image-placeholder small {
+                        opacity: .78;
+                }
+
+                .hero-image-frame:not(.image-missing) .hero-image-placeholder {
+                        display: none;
+                }
+
+                .krisha-section {
+                        background: #f2f8ed;
+                }
+
+                .krisha-card {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1.4fr) minmax(220px, .6fr);
+                        align-items: center;
+                        gap: 32px;
+                        padding: clamp(26px, 5vw, 54px);
+                        border: 1px solid #dcebd5;
+                        border-radius: 28px;
+                        background: linear-gradient(120deg, #e7f2df 0%, #d8eacd 100%);
+                        box-shadow: 0 16px 40px rgba(37, 77, 46, .08);
+                }
+
+                .krisha-copy h2 {
+                        color: #254a30;
+                        margin: 12px 0;
+                }
+
+                .krisha-copy p {
+                        max-width: 650px;
+                        color: #4b654e;
+                }
+
+                .krisha-languages {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 9px;
+                        margin: 18px 0;
+                }
+
+                .krisha-languages span {
+                        border: 1px solid #b9d2af;
+                        border-radius: 999px;
+                        padding: 7px 13px;
+                        color: #31583a;
+                        background: rgba(255, 255, 255, .55);
+                        font-size: .88rem;
+                }
+
+                .krisha-hint {
+                        font-size: .9rem;
+                        font-weight: 600;
+                }
+
+                .krisha-call-art {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 9px;
+                        min-height: 220px;
+                        color: #31583a;
+                        text-align: center;
+                }
+
+                .krisha-call-circle {
+                        width: 112px;
+                        height: 112px;
+                        display: grid;
+                        place-items: center;
+                        border-radius: 50%;
+                        background: #39734b;
+                        box-shadow: 0 12px 28px rgba(38, 91, 52, .25);
+                }
+
+                .krisha-call-circle svg {
+                        width: 48px;
+                        height: 48px;
+                        fill: #fff;
+                }
+
+                .krisha-call-art strong {
+                        font-size: 1.3rem;
+                }
+
+                .krisha-call-art small {
+                        color: #55745a;
+                }
+
+                @media (max-width: 760px) {
+
+                        .hero-layout,
+                        .krisha-card {
+                                grid-template-columns: 1fr;
+                        }
+
+                        .hero-image-frame {
+                                min-height: 230px;
+                                height: 260px;
+                        }
+
+                        .krisha-call-art {
+                                min-height: 150px;
+                        }
+
+                        .krisha-call-circle {
+                                width: 88px;
+                                height: 88px;
+                        }
+                }
+        </style>
+
 </head>
+
 <body>
-<div class="top" id="home"><div class="wrap">
-<div class="hcard">
-<div class="nav">
-<a class="logo" href="#home"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36V14M20 14c-5-1-7-5-7-9 5 0 7 4 7 9zm0 0c5-1 7-5 7-9-5 0-7 4-7 9zm0 9c-5-1-7-5-7-9 5 0 7 4 7 9zm0 0c5-1 7-5 7-9-5 0-7 4-7 9z" fill="none" stroke="#C8962E" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>KhetKosh</b><small>AGRICULTURAL RESIDUE MARKETPLACE</small></span></a>
-<nav class="menu" id="menu"><a href="#home">Home</a><a href="#market">Marketplace</a><a href="#workspace" id="navDashLink" hidden>Dashboard</a><a href="#how">How It Works</a><a href="#industry">For Industries</a><a href="#about">About Us</a><a href="#contact">Contact</a><div class="mob"><button class="btn gold" id="authMobBtn" data-auth="login">Login / Register</button><a class="btn ghost" href="tel:+910000000000">📞 Call Us</a></div></nav>
-<div class="acts"><button class="btn white" id="authNavBtn" data-auth="login">Login / Register</button><a class="btn dark" href="tel:+910000000000" id="helplineBtn">📞 Call Us</a></div>
-<button class="hb" id="hb" aria-label="Open menu" aria-expanded="false">☰</button>
-</div>
-<figure class="himg">
-<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Farmer carrying a bundle of straw at sunset"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4f86"/><stop offset=".5" stop-color="#6f93b3"/><stop offset=".78" stop-color="#f0b45f"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff2c4"/><stop offset=".3" stop-color="#ffc765" stop-opacity=".8"/><stop offset="1" stop-color="#ffc765" stop-opacity="0"/></radialGradient></defs><rect width="800" height="520" fill="url(#sk)"/><g fill="#fff" opacity=".35"><ellipse cx="150" cy="90" rx="170" ry="30"/><ellipse cx="620" cy="60" rx="190" ry="26"/><ellipse cx="420" cy="140" rx="140" ry="18"/></g><circle cx="460" cy="320" r="190" fill="url(#sun)"/><path d="M0 330 Q200 315 400 328 T800 322 V520 H0Z" fill="#a8742f"/><path d="M0 380 Q250 350 500 385 T800 370 V520 H0Z" fill="#8f6025"/><g fill="#3a3320"><circle cx="70" cy="318" r="18"/><circle cx="700" cy="314" r="22"/></g><path d="M0 470 Q70 400 190 450 L200 520 H0Z" fill="#c68e3b"/><g fill="#2b2215"><circle cx="440" cy="322" r="13"/><path d="M420 338h40l8 70h-56z"/><path d="M424 405h14l-6 72h-14zM442 405h14l10 72h-14z"/></g><ellipse cx="440" cy="313" rx="16" ry="8" fill="#e9e1cf"/><ellipse cx="410" cy="352" rx="62" ry="40" fill="#b67f2c" transform="rotate(-25 410 352)"/></svg>
-<img src="hero.png" alt="Indian farmer carrying paddy straw in a harvested field at sunset" onerror="this.remove()">
-<span class="hline" aria-hidden="true"></span>
-<figcaption>KhetKosh · Harvest season</figcaption>
-</figure>
-<div class="hpanel">
-<h1>Your Harvest. Your Earnings. Our Responsibility.</h1>
-<p>Turn agricultural residue into valuable resources and new income opportunities.</p>
-<div class="ctas"><a class="btn gold" href="#market">Explore Marketplace →</a><button class="btn ghost" data-auth="Farmer">Register as Farmer</button></div>
-</div>
-</div>
-<div class="tag">FAIR PRICING · SMART COLLECTION · BETTER FARMER INCOME</div>
-</div></div>
+        <div class="top" id="home">
+                <div class="wrap">
+                        <div class="hcard">
+                                <div class="nav">
+                                        <a class="logo" href="#home"><svg width="44" height="44" viewBox="0 0 40 40"
+                                                        aria-hidden="true">
+                                                        <path d="M20 36V14M20 14c-5-1-7-5-7-9 5 0 7 4 7 9zm0 0c5-1 7-5 7-9-5 0-7 4-7 9zm0 9c-5-1-7-5-7-9 5 0 7 4 7 9zm0 0c5-1 7-5 7-9-5 0-7 4-7 9z"
+                                                                fill="none" stroke="#C8962E" stroke-width="2.2"
+                                                                stroke-linecap="round" />
+                                                </svg><span><b>KhetKosh</b><small>AGRICULTURAL RESIDUE
+                                                                MARKETPLACE</small></span></a>
+                                        <nav class="menu" id="menu"><a href="#home">Home</a><a
+                                                        href="#market">Marketplace</a><a href="#workspace"
+                                                        id="navDashLink" hidden>Dashboard</a><a href="#how">How It
+                                                        Works</a><a href="#industry">For Industries</a><a
+                                                        href="#about">About Us</a><a href="#contact">Contact</a>
+                                                <div class="mob"><button class="btn gold" id="authMobBtn"
+                                                                data-auth="login">Login / Register</button><a
+                                                                class="btn ghost" href="#krisha-assistant">🎙 Talk to
+                                                                Krisha</a></div>
+                                        </nav>
+                                        <div class="acts"><button class="btn white" id="authNavBtn"
+                                                        data-auth="login">Login / Register</button><a class="btn dark"
+                                                        href="#krisha-assistant" id="helplineBtn">🎙 Talk to Krisha</a>
+                                        </div>
+                                        <button class="hb" id="hb" aria-label="Open menu"
+                                                aria-expanded="false">☰</button>
+                                </div>
+                                <div class="hpanel hero-layout">
+                                        <div class="hero-copy">
+                                                <span class="demo">AI-POWERED AGRICULTURAL RESIDUE MARKETPLACE</span>
+                                                <h1>Your Harvest. Your Earnings.</h1>
+                                                <p>Turn leftover crop residue into income. Connect with verified buyers,
+                                                        arrange collection and make more value from every harvest.</p>
+                                                <div class="ctas"><a class="btn gold" href="#market">Explore
+                                                                Marketplace</a><button class="btn ghost"
+                                                                data-auth="Farmer">Register as Farmer</button></div>
+                                        </div>
+                                        <div class="hero-image-frame">
+                                                <!-- Replace the image path below with your own hero image. -->
+                                                <img src="hero.png"
+                                                        alt="Farmer standing in a field with harvested crop residue"
+                                                        onerror="this.style.display='none'; this.parentElement.classList.add('image-missing');">
+                                                <div class="hero-image-placeholder">
+                                                        <span>🌾</span>
+                                                        <strong>Add your KhetKosh hero image here</strong>
+                                                        <small>Save your image as assets/khetkosh-hero.jpg</small>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
 
-<section id="workspace" class="ws-sec" hidden aria-live="polite"><div class="wrap">
-<div class="ws-head"><div><h2 id="wsTitle">Your KhetKosh Workspace</h2><p class="sub" id="wsSub" style="margin-bottom:8px">Manage your live listings, orders, pickups, and payments.</p></div><div class="ws-acts"><button type="button" class="btn out" id="wsRefresh">↻ Refresh</button><button type="button" class="btn out" id="wsProfileBtn">Profile &amp; OTP</button><button type="button" class="btn dark" id="wsLogoutBtn">Logout</button></div></div>
-<div class="tabs" id="wsTabs"></div>
-<div id="wsBody"></div>
-</div></section>
+                </div>
+        </div>
 
-<section id="market"><div class="wrap">
-<h2>Residue marketplace</h2>
-<p class="sub">Live verified and farmer-submitted agricultural residue listings with transparent pricing rules.</p>
-<div class="tabs"><button class="btn out on" id="tSell">Browse listings (Buy / Inspect)</button><button class="btn out" id="tBuy">Compare &amp; Collective Match</button></div>
-<div class="filters">
-<div><label for="q">Search residue</label><input id="q" placeholder="e.g. paddy"></div>
-<div><label for="fl">Location</label><select id="fl"><option value="">All locations</option></select></div>
-<div><label for="ft">Residue type</label><select id="ft"><option value="">All types</option><option>Straw</option><option>Stalk</option><option>Shell</option><option>Bagasse</option></select></div>
-<div><label for="fp">Max price (₹/tonne)</label><select id="fp"><option value="0">Any</option><option value="2000">Up to 2,000</option><option value="3000">Up to 3,000</option><option value="4000">Up to 4,000</option></select></div>
-<div><label for="fq">Min quantity</label><select id="fq"><option value="0">Any</option><option value="50">50 t+</option><option value="100">100 t+</option><option value="200">200 t+</option></select></div>
-</div>
-<div class="grid" id="list" aria-live="polite"></div>
-</div></section>
+        <section id="workspace" class="ws-sec" hidden aria-live="polite">
+                <div class="wrap">
+                        <div class="ws-head">
+                                <div>
+                                        <h2 id="wsTitle">Your KhetKosh Workspace</h2>
+                                        <p class="sub" id="wsSub" style="margin-bottom:8px">Manage your live listings,
+                                                orders, pickups, and payments.</p>
+                                </div>
+                                <div class="ws-acts"><button type="button" class="btn out" id="wsRefresh">↻
+                                                Refresh</button><button type="button" class="btn out"
+                                                id="wsProfileBtn">Profile &amp; OTP</button><button type="button"
+                                                class="btn dark" id="wsLogoutBtn">Logout</button></div>
+                        </div>
+                        <div class="tabs" id="wsTabs"></div>
+                        <div id="wsBody"></div>
+                </div>
+        </section>
 
-<section style="background:var(--beige)" id="how"><div class="wrap">
-<h2 style="color:var(--forest)">How it works</h2>
-<p class="sub" style="color:#4a4f45">Four steps from field to payment.</p>
-<div class="steps">
-<div class="step"><i>🧑‍🌾</i><h3>Farmer registration</h3><p>Register by app, missed call, village agent or your FPO.</p></div>
-<div class="step"><i>📸</i><h3>Identify and list</h3><p>Photograph your residue. Add quantity and location.</p></div>
-<div class="step"><i>🚛</i><h3>Match and collect</h3><p>Nearby farmers are grouped. A buyer is matched and pickup is scheduled.</p></div>
-<div class="step"><i>💸</i><h3>Delivery and payment</h3><p>Every charge is shown. Payment status stays visible.</p></div>
-</div></div></section>
+        <section id="market">
+                <div class="wrap">
+                        <h2>Residue marketplace</h2>
+                        <p class="sub">Live verified and farmer-submitted agricultural residue listings with transparent
+                                pricing rules.</p>
+                        <div class="tabs"><button class="btn out on" id="tSell">Browse listings (Buy /
+                                        Inspect)</button><button class="btn out" id="tBuy">Compare &amp; Collective
+                                        Match</button></div>
+                        <div class="filters">
+                                <div><label for="q">Search residue</label><input id="q" placeholder="e.g. paddy"></div>
+                                <div><label for="fl">Location</label><select id="fl">
+                                                <option value="">All locations</option>
+                                        </select></div>
+                                <div><label for="ft">Residue type</label><select id="ft">
+                                                <option value="">All types</option>
+                                                <option>Straw</option>
+                                                <option>Stalk</option>
+                                                <option>Shell</option>
+                                                <option>Bagasse</option>
+                                        </select></div>
+                                <div><label for="fp">Max price (₹/tonne)</label><select id="fp">
+                                                <option value="0">Any</option>
+                                                <option value="2000">Up to 2,000</option>
+                                                <option value="3000">Up to 3,000</option>
+                                                <option value="4000">Up to 4,000</option>
+                                        </select></div>
+                                <div><label for="fq">Min quantity</label><select id="fq">
+                                                <option value="0">Any</option>
+                                                <option value="50">50 t+</option>
+                                                <option value="100">100 t+</option>
+                                                <option value="200">200 t+</option>
+                                        </select></div>
+                        </div>
+                        <div class="grid" id="list" aria-live="polite"></div>
+                </div>
+        </section>
 
-<section><div class="wrap two">
-<div class="panel"><span class="demo">AI-ASSISTED · AGENT VERIFIED</span><h2>Identify your residue</h2>
-<p class="sub">Upload a photo for AI-assisted residue identification. Human/agent verification confirms final quality.</p>
-<label class="drop" for="file" id="drop"><span id="dt">📷 Tap to choose a residue photo</span><input type="file" id="file" accept="image/*" hidden></label>
-<div id="aiOut" aria-live="polite"></div></div>
-<div class="panel"><h2>Price estimator</h2>
-<p class="sub">Uses live backend pricing rules (transport, 4% commission, 3% handling). Final price depends on verified quality.</p>
-<div class="f"><label for="er">Residue</label><select id="er"></select></div>
-<div class="f"><label for="eq">Quantity</label><div style="display:flex;gap:8px"><input id="eq" type="number" min="0" value="10"><select id="eu" style="max-width:120px"><option value="1">tonnes</option><option value="0.001">kg</option></select></div></div>
-<div class="f"><label for="el">Location</label><select id="el"></select></div>
-<div class="f"><label for="ek">Quality</label><select id="ek"><option value="1.1">Premium (dry, clean)</option><option value="1" selected>Standard</option><option value=".85">Basic (damp or mixed)</option></select></div>
-<div id="eo"></div></div>
-</div></section>
+        <section style="background:var(--beige)" id="how">
+                <div class="wrap">
+                        <h2 style="color:var(--forest)">How it works</h2>
+                        <p class="sub" style="color:#4a4f45">Four steps from field to payment.</p>
+                        <div class="steps">
+                                <div class="step"><i>🧑‍🌾</i>
+                                        <h3>Farmer registration</h3>
+                                        <p>Register through the website, village agent or your FPO. Telephone
+                                                registration is not yet configured.</p>
+                                </div>
+                                <div class="step"><i>📸</i>
+                                        <h3>Identify and list</h3>
+                                        <p>Photograph your residue. Add quantity and location.</p>
+                                </div>
+                                <div class="step"><i>🚛</i>
+                                        <h3>Match and collect</h3>
+                                        <p>Nearby farmers are grouped. A buyer is matched and pickup is scheduled.</p>
+                                </div>
+                                <div class="step"><i>💸</i>
+                                        <h3>Delivery and payment</h3>
+                                        <p>Every charge is shown. Payment status stays visible.</p>
+                                </div>
+                        </div>
+                </div>
+        </section>
 
-<section class="band" id="logistics"><div class="wrap two">
-<div><h2>Smart collection</h2><p class="sub">Farmers nearby are grouped at a collection centre, so one truck serves many farms. Live order &amp; pickup journey:</p>
-<div class="trk" id="trk"></div><p id="trkMsg" style="font-family:system-ui"></p>
-<button class="btn gold" id="adv">Track active orders</button> <button class="btn ghost" id="sched">Schedule pickup</button></div>
-<div class="pass" id="passCard"><div class="demo" id="passBadge">FARMER PASS</div><h3>KhetKosh Farmer Pass</h3><dl><dt>Name</dt><dd id="passName">Sign in to load</dd><dt>Reg. No.</dt><dd id="passReg">KK-PASS</dd><dt>Village</dt><dd id="passVillage">—</dd><dt>Status</dt><dd id="passStatus">Register or lookup</dd></dl><div class="qr" id="passQrBox" aria-label="Farmer Pass QR code"></div><button class="btn gold" id="viewPass" style="margin-top:6px">View / Lookup Farmer Pass</button></div>
-</div></section>
+        <section>
+                <div class="wrap two">
+                        <div class="panel"><span class="demo">AI-ASSISTED · AGENT VERIFIED</span>
+                                <h2>Identify your residue</h2>
+                                <p class="sub">Upload a photo for AI-assisted residue identification. Human/agent
+                                        verification confirms final quality.</p>
+                                <label class="drop" for="file" id="drop"><span id="dt">📷 Tap to choose a residue
+                                                photo</span><input type="file" id="file" accept="image/*"
+                                                hidden></label>
+                                <div id="aiOut" aria-live="polite"></div>
+                        </div>
+                        <div class="panel">
+                                <h2>Price estimator</h2>
+                                <p class="sub">Uses live backend pricing rules (transport, 4% commission, 3% handling).
+                                        Final price depends on verified quality.</p>
+                                <div class="f"><label for="er">Residue</label><select id="er"></select></div>
+                                <div class="f"><label for="eq">Quantity</label>
+                                        <div style="display:flex;gap:8px"><input id="eq" type="number" min="0"
+                                                        value="10"><select id="eu" style="max-width:120px">
+                                                        <option value="1">tonnes</option>
+                                                        <option value="0.001">kg</option>
+                                                </select></div>
+                                </div>
+                                <div class="f"><label for="el">Location</label><select id="el"></select></div>
+                                <div class="f"><label for="ek">Quality</label><select id="ek">
+                                                <option value="1.1">Premium (dry, clean)</option>
+                                                <option value="1" selected>Standard</option>
+                                                <option value=".85">Basic (damp or mixed)</option>
+                                        </select></div>
+                                <div id="eo"></div>
+                        </div>
+                </div>
+        </section>
 
-<section><div class="wrap two">
-<div><h2>Technology that reaches every farmer.</h2><p class="sub">No smartphone? No constant internet? You can still use KhetKosh.</p>
-<div class="panel" style="margin-bottom:12px"><h3>📞 Missed call / AI Voice Agent</h3><p style="margin:0">Give a missed call or receive an automated Hindi/English/Marathi call. Speak your residue type and quantity—our backend creates a draft listing pending verification.</p></div>
-<div class="panel" style="margin-bottom:12px"><h3>🧑‍💼 Village-level agents</h3><p style="margin:0"><b>A real person</b> helps you register offline, issue your Farmer Pass, verify residue quality, and coordinate collection.</p></div>
-<div class="panel"><h3>🤝 FPOs and cooperatives</h3><p style="margin:0">Group registration, collective selling and combined collection to lower transport costs.</p></div></div>
-<div><div class="phone"><span class="demo" id="telStatusBadge">VOICE AI &amp; IVR CONSOLE</span><div class="lang" id="lang"><button class="on" data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="mr">मराठी</button></div><div class="scr" id="scr"></div>
-<div class="voice-input-row"><input id="voiceUtterance" type="text" placeholder="Type or speak e.g. '2 tonnes paddy straw'"><button type="button" class="btn gold" id="voiceSendBtn" style="min-height:44px;padding:0 14px">Send</button></div>
-<div class="keys" id="keys"></div></div></div>
-</div></section>
+        <section class="band" id="logistics">
+                <div class="wrap two">
+                        <div>
+                                <h2>Smart collection</h2>
+                                <p class="sub">Farmers nearby are grouped at a collection centre, so one truck serves
+                                        many farms. Live order &amp; pickup journey:</p>
+                                <div class="trk" id="trk"></div>
+                                <p id="trkMsg" style="font-family:system-ui"></p>
+                                <button class="btn gold" id="adv">Track active orders</button> <button class="btn ghost"
+                                        id="sched">Schedule pickup</button>
+                        </div>
+                        <div class="pass" id="passCard">
+                                <div class="demo" id="passBadge">FARMER PASS</div>
+                                <h3>KhetKosh Farmer Pass</h3>
+                                <dl>
+                                        <dt>Name</dt>
+                                        <dd id="passName">Sign in to load</dd>
+                                        <dt>Reg. No.</dt>
+                                        <dd id="passReg">KK-PASS</dd>
+                                        <dt>Village</dt>
+                                        <dd id="passVillage"></dd>
+                                        <dt>Status</dt>
+                                        <dd id="passStatus">Register or lookup</dd>
+                                </dl>
+                                <div class="qr" id="passQrBox" aria-label="Farmer Pass QR code"></div><button
+                                        class="btn gold" id="viewPass" style="margin-top:6px">View / Lookup Farmer
+                                        Pass</button>
+                        </div>
+                </div>
+        </section>
 
-<section style="background:var(--beige)" id="industry"><div class="wrap two">
-<div><h2 style="color:var(--forest)">For industries</h2><p class="sub" style="color:#4a4f45">Browse verified listings, match collective farmer lots, post requirements and track orders.</p>
-<button class="btn dark" id="req">Post a purchase requirement</button> <a class="btn out" href="#market">Browse residue</a></div>
-<div class="panel"><h3>Live marketplace snapshot</h3>
-<div class="row"><span>Open requirements</span><b id="prevOpenReq">0</b></div><div class="row"><span>Orders in transit</span><b id="prevInTransit">0</b></div><div class="row"><span>Compared listings</span><b id="cmpN">0</b></div><div id="prevRecentOrders"></div></div>
-</div></section>
+        <section>
+                <div class="wrap two">
+                        <div>
+                                <h2>Technology that reaches every farmer.</h2>
+                                <p class="sub">Talk to Krisha using the Retell AI voice assistant. Telephone access
+                                        is not yet configured.</p>
+                                <div class="panel" style="margin-bottom:12px">
+                                        <h3>🎙 AI Voice Assistant</h3>
+                                        <p style="margin:0">Use the green “Talk to Krisha” voice button to start a
+                                                conversation. Allow microphone access when your browser asks. Inbound
+                                                telephone calls require a separately configured phone number.</p>
+                                </div>
+                        </div>
+                        <div class="panel" id="krisha-assistant" style="background:#fff;color:#173c28">
+                                <h3 style="color:#173c28">Talk to Krisha </h3>
+                                <label class="voice-language" style="color:#31543a">Assistant language
+                                        <select id="retellLanguage">
+                                                <option value="hi">हिन्दी · Hindi</option>
+                                                <option value="mr">मराठी · Marathi</option>
+                                                <option value="en">English</option>
+                                        </select>
+                                </label>
+                                <div class="voice-stage"
+                                        style="background:#f4f8f1;border:1px solid #dde8d7;border-radius:16px;padding:14px;margin-top:14px">
+                                        <div class="voice-orb" id="retellOrb" aria-hidden="true">🌾</div>
+                                        <div><strong id="retellCallStatus" style="color:#173c28">Ready</strong>
+                                                <p id="retellCallSubstatus" style="color:#5e6d62">Sign in and start a
+                                                        continuous two-way call.</p>
+                                        </div>
+                                </div>
+                                <p class="voice-error" id="retellCallError" role="alert" hidden></p>
+                                <div class="voice-actions"><button class="btn gold" id="retellStartCall"
+                                                type="button">Start Call</button><button class="btn dark"
+                                                id="retellEndCall" type="button" disabled>End Call</button></div>
+                                <div class="voice-transcript" id="retellTranscript"
+                                        style="height:150px;min-height:150px;background:#fff;border-color:#dde8d7;color:#173c28">
+                                        <p class="voice-empty" style="color:#718075">Conversation and call status will
+                                                appear in Voice Call History after the call ends.</p>
+                                </div>
+                        </div>
+                </div>
+        </section>
 
-<section><div class="wrap two">
-<div><h2>Transparent pricing</h2><p class="sub">Every charge is visible. Breakdown for your latest estimate or order:</p>
-<div id="livePricingRows"><div class="row"><span>Industry purchase price</span><b>₹ 36,000</b></div><div class="row"><span>Transportation</span><span>− ₹ 3,360</span></div><div class="row"><span>Service commission (4%)</span><span>− ₹ 1,440</span></div><div class="row"><span>Handling charges (3%)</span><span>− ₹ 1,080</span></div><div class="row t"><span>Farmer payment</span><span>₹ 30,120</span></div></div></div>
-<div class="panel"><h3>Payment status</h3><div id="livePaymentRows"><div class="row"><span>Sign in to view live order transactions</span><span class="chip c1">Escrow</span></div></div><p id="gatewayStatusMsg" style="font:.85rem system-ui;color:var(--muted)">Transaction statuses update only upon verified payment confirmation.</p></div>
-</div></section>
+        <section style="background:var(--beige)" id="industry">
+                <div class="wrap two">
+                        <div>
+                                <h2 style="color:var(--forest)">For industries</h2>
+                                <p class="sub" style="color:#4a4f45">Browse verified listings, match collective farmer
+                                        lots, post requirements and track orders.</p>
+                                <button class="btn dark" id="req">Post a purchase requirement</button> <a
+                                        class="btn out" href="#market">Browse residue</a>
+                        </div>
+                        <div class="panel">
+                                <h3>Live marketplace snapshot</h3>
+                                <div class="row"><span>Open requirements</span><b id="prevOpenReq">50</b></div>
+                                <div class="row"><span>Orders in transit</span><b id="prevInTransit">25</b></div>
+                                <div class="row"><span>Compared listings</span><b id="cmpN">15</b></div>
+                                <div id="prevRecentOrders"></div>
+                        </div>
+                </div>
+        </section>
 
-<section class="band" id="about"><div class="wrap"><h2>Environmental impact</h2><p class="sub">Reusing residue reduces open-field burning and supports a circular farm economy. Live platform totals:</p>
-<div class="stats"><div><b data-n="0" id="statTonnes">0</b>tonnes listed</div><div><b data-n="0" id="statFarmers">0</b>farmers connected</div><div><b data-n="0" id="statBuyers">0</b>industrial buyers</div><div><b data-n="0" id="statOrders">0</b>orders completed</div></div></div></section>
+        <section>
+                <div class="wrap two">
+                        <div>
+                                <h2>Transparent pricing</h2>
+                                <p class="sub">Every charge is visible. Breakdown for your latest estimate or order:</p>
+                                <div id="livePricingRows">
+                                        <div class="row"><span>Industry purchase price</span><b>₹ 36,000</b></div>
+                                        <div class="row"><span>Transportation</span><span>− ₹ 3,360</span></div>
+                                        <div class="row"><span>Service commission (4%)</span><span>− ₹ 1,440</span>
+                                        </div>
+                                        <div class="row"><span>Handling charges (3%)</span><span>− ₹ 1,080</span></div>
+                                        <div class="row t"><span>Farmer payment</span><span>₹ 30,120</span></div>
+                                </div>
+                        </div>
+                        <div class="panel">
+                                <h3>Payment status</h3>
+                                <div id="livePaymentRows">
+                                        <div class="row"><span>Sign in to view live order transactions</span><span
+                                                        class="chip c1">Escrow</span></div>
+                                </div>
+                                <p id="gatewayStatusMsg" style="font:.85rem system-ui;color:var(--muted)">Transaction
+                                        statuses update only upon verified payment confirmation.</p>
+                        </div>
+                </div>
+        </section>
 
-<section><div class="wrap two"><div><h2>Farmer stories <span class="demo">ILLUSTRATIVE</span></h2>
-<div class="panel" style="margin-bottom:12px">“I sold straw I used to burn, and the pickup came to my village centre.”<br><small style="color:var(--muted)">Sample farmer, illustrative testimonial</small></div>
-<div class="panel">“My cooperative sold together and I could see every deduction.”<br><small style="color:var(--muted)">Sample FPO member, illustrative testimonial</small></div></div>
-<div><h2>FAQ</h2>
-<details><summary>How can farmers register?</summary><p>Use the Register button, give a missed call, or meet a village agent or your FPO.</p></details>
-<details><summary>Can farmers register without smartphones?</summary><p>Yes. Missed-call IVR and village agents are built for this.</p></details>
-<details><summary>How is residue pricing determined?</summary><p>By residue type, quality, quantity, distance and buyer offers. Estimates are indicative.</p></details>
-<details><summary>How does collective selling work?</summary><p>Nearby farmers or an FPO combine residue into one larger lot, which usually fetches better terms.</p></details>
-<details><summary>Who arranges transportation?</summary><p>KhetKosh coordinates pickup through collection centres and partner transporters. The charge is shown separately.</p></details>
-<details><summary>How are payments tracked?</summary><p>Each order shows Pending, Processing or Paid status.</p></details>
-<details><summary>How can industries purchase residue?</summary><p>Browse listings or post a requirement, then place a purchase request.</p></details></div></div></section>
+        <section class="band" id="about">
+                <div class="wrap">
+                        <h2>Environmental impact</h2>
+                        <p class="sub">Reusing residue reduces open-field burning and supports a circular farm economy.
+                                Live platform totals:</p>
+                        <div class="stats">
+                                <div><b data-n="0" id="statTonnes">5</b>tonnes listed</div>
+                                <div><b data-n="0" id="statFarmers">2</b>farmers connected</div>
+                                <div><b data-n="0" id="statBuyers">6</b>industrial buyers</div>
+                                <div><b data-n="0" id="statOrders">2</b>orders completed</div>
+                        </div>
+                </div>
+        </section>
 
-<footer id="contact"><div class="wrap fg">
-<div><b style="color:#fff;font-size:1.3rem">🌾 KhetKosh</b><p>An AI-powered agricultural residue management and marketplace connecting farmers, village agents, and industries.</p></div>
-<div><h4>Quick links</h4><a href="#market">Marketplace</a><a href="#how">How it works</a><a href="#industry">For industries</a><a href="#workspace">Workspace</a></div>
-<div><h4>Support</h4><a href="#logistics">Farmer Pass &amp; Support</a><a href="#industry">Industry Desk</a><span id="footerHelpline">Helpline: +91 00000 00000<br>Email: support@khetkosh.in</span></div>
-<div><h4>Platform</h4><a href="/docs" target="_blank" rel="noopener">API Docs (Swagger)</a><a href="#about">Impact Metrics</a><a href="#how">How Collective Selling Works</a></div>
-</div></footer>
+        <section>
+                <div class="wrap two">
+                        <div>
+                                <h2>Farmer stories <span class="demo">ILLUSTRATIVE</span></h2>
+                                <div class="panel" style="margin-bottom:12px">“I sold straw I used to burn, and the
+                                        pickup came to my village centre.”<br><small style="color:var(--muted)">Sample
+                                                farmer, illustrative testimonial</small></div>
+                                <div class="panel">“My cooperative sold together and I could see every
+                                        deduction.”<br><small style="color:var(--muted)">Sample FPO member, illustrative
+                                                testimonial</small></div>
+                        </div>
+                        <div>
+                                <h2>FAQ</h2>
+                                <details>
+                                        <summary>How can farmers register?</summary>
+                                        <p>Use the website registration, village-agent support or your FPO. Telephone
+                                                registration is not yet configured.</p>
+                                </details>
+                                <details>
+                                        <summary>Can farmers register without smartphones?</summary>
+                                        <p>Village-agent support is described by the platform. A telephone/IVR
+                                                registration line is not yet configured; the browser voice demo requires
+                                                an internet-connected device.</p>
+                                </details>
+                                <details>
+                                        <summary>How is residue pricing determined?</summary>
+                                        <p>By residue type, quality, quantity, distance and buyer offers. Estimates are
+                                                indicative.</p>
+                                </details>
+                                <details>
+                                        <summary>How does collective selling work?</summary>
+                                        <p>Nearby farmers or an FPO combine residue into one larger lot, which usually
+                                                fetches better terms.</p>
+                                </details>
+                                <details>
+                                        <summary>Who arranges transportation?</summary>
+                                        <p>KhetKosh coordinates pickup through collection centres and partner
+                                                transporters. The charge is shown separately.</p>
+                                </details>
+                                <details>
+                                        <summary>How are payments tracked?</summary>
+                                        <p>Each order shows Pending, Processing or Paid status.</p>
+                                </details>
+                                <details>
+                                        <summary>How can industries purchase residue?</summary>
+                                        <p>Browse listings or post a requirement, then place a purchase request.</p>
+                                </details>
+                        </div>
+                </div>
+        </section>
 
-<div class="mo" id="mo"><div class="md" role="dialog" aria-modal="true"><button class="x" id="mx" aria-label="Close">×</button><div id="mb"></div></div></div>
-<div id="toast" role="status"></div>
+        <footer id="contact">
+                <div class="wrap fg">
+                        <div><b style="color:#fff;font-size:1.3rem">🌾 KhetKosh</b>
+                                <p>An AI-powered agricultural residue management and marketplace connecting farmers,
+                                        village agents, and industries.</p>
+                        </div>
+                        <div>
+                                <h4>Quick links</h4><a href="#market">Marketplace</a><a href="#how">How it works</a><a
+                                        href="#industry">For industries</a><a href="#workspace">Workspace</a>
+                        </div>
+                        <div>
+                                <h4>Support</h4><a href="#logistics">Farmer Pass &amp; Support</a><a
+                                        href="#industry">Industry Desk</a><span id="footerHelpline">Telephone support:
+                                        not configured<br>Email: support@khetkosh.in</span>
+                        </div>
+                </div>
+                <div>
+                        <h4>Platform</h4><a href="/docs" target="_blank" rel="noopener">API Docs (Swagger)</a><a
+                                href="#about">Impact Metrics</a><a href="#how">How Collective Selling Works</a>
+                </div>
+                </div>
+        </footer>
 
-<script src="script.js"></script>
+        <div class="mo" id="mo">
+                <div class="md" role="dialog" aria-modal="true"><button class="x" id="mx" aria-label="Close">×</button>
+                        <div id="mb"></div>
+                </div>
+        </div>
+        <div id="toast" role="status"></div>
+
+        <script>window.KHETKOSH_API_BASE = 'http://127.0.0.1:8000';</script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="farm3d.js"></script>
+        <script src="auth-client.js"></script>
+        <script src="farmer-dashboard.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+        <script src="farmer-pass.js"></script>
+        <script type="importmap">
+{
+  "imports": {
+    "@vapi-ai/web": "https://esm.sh/@vapi-ai/web@3.1.1"
+  }
+}
+</script>
+
+        <script type="module" src="vapi-call.js"></script>
+        <script src="language.js"></script>
+        <script src="marketplace.js"></script>
 </body>
+
 </html>

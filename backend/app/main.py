@@ -1,120 +1,50 @@
+from __future__ import annotations
+
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
-from sqlalchemy import text
+from dotenv import load_dotenv
 
-from app.config import PROJECT_ROOT, get_settings
-from app.database import Base, SessionLocal, engine
-import app.models  # noqa: F401
-from app.routes import (
-    admin,
-    agents,
-    auth,
-    calls,
-    farmer_pass,
-    farmers,
-    industries,
-    marketplace,
-    notifications,
-    orders,
-    payments,
-    pickups,
-    residues,
-)
-from app.utils.seed import seed_initial_database
+load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=True)
 
-settings = get_settings()
+from .voice_agent import database
+from .auth import validate_auth_configuration
+from .auth_router import router as auth_router
+from .voice_agent.router import router as voice_router
+from .farmer_router import router as farmer_router
+from .public_router import router as public_router
+from .db import verify_schema
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI):
-    # Ensure schema exists when running locally and seed initial catalog data idempotently.
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        seed_initial_database(db)
-    finally:
-        db.close()
+async def lifespan(_: FastAPI):
+    validate_auth_configuration()
+    database.initialize_database()
+    verify_schema()
     yield
 
 
-app = FastAPI(
-    title=settings.APP_NAME,
-    version="1.0.0",
-    description=(
-        "KhetKosh – AI-Powered Agricultural Residue Management and Marketplace REST API. "
-        "Connects farmers, village agents, and industrial buyers with transparent pricing, "
-        "collective matching, logistics scheduling, Farmer Pass, and multilingual AI voice calling."
-    ),
-    lifespan=lifespan,
-)
-
+app = FastAPI(title="KhetKosh Voice Agent API", version="1.0.0", lifespan=lifespan)
+origins = [origin.strip() for origin in os.getenv("VOICE_ALLOWED_ORIGINS", "http://localhost:5500,http://127.0.0.1:5500,http://localhost:8000,http://127.0.0.1:8000").split(",") if origin.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Khetkosh-Signature"],
 )
-
-# Register all API routers under /api
-API_PREFIX = settings.API_V1_PREFIX
-app.include_router(auth.router, prefix=API_PREFIX)
-app.include_router(farmers.router, prefix=API_PREFIX)
-app.include_router(agents.router, prefix=API_PREFIX)
-app.include_router(industries.router, prefix=API_PREFIX)
-app.include_router(residues.router, prefix=API_PREFIX)
-app.include_router(marketplace.router, prefix=API_PREFIX)
-app.include_router(orders.router, prefix=API_PREFIX)
-app.include_router(pickups.router, prefix=API_PREFIX)
-app.include_router(payments.router, prefix=API_PREFIX)
-app.include_router(calls.router, prefix=API_PREFIX)
-app.include_router(farmer_pass.router, prefix=API_PREFIX)
-app.include_router(notifications.router, prefix=API_PREFIX)
-app.include_router(admin.router, prefix=API_PREFIX)
+app.include_router(voice_router)
+app.include_router(farmer_router)
+app.include_router(public_router)
+app.include_router(auth_router)
 
 
-@app.get("/api/health", tags=["Health"])
-def health_check():
-    db_ok = False
-    db_backend = "postgresql" if "postgres" in settings.effective_database_url else "sqlite"
-    try:
-        with engine.connect() as conn:
-            conn.execute(text("SELECT 1"))
-        db_ok = True
-    except Exception:
-        db_ok = False
-    return {
-        "status": "ok" if db_ok else "degraded",
-        "database_connected": db_ok,
-        "database_backend": db_backend,
-        "app_env": settings.APP_ENV,
-    }
-
-
-# Serve local uploaded residue images
-app.mount("/uploads", StaticFiles(directory=str(settings.uploads_dir)), name="uploads")
-
-
-# Serve existing root frontend files cleanly without moving or duplicating them
-@app.get("/", include_in_schema=False)
-def serve_index():
-    return FileResponse(PROJECT_ROOT / "index.html")
-
-
-@app.get("/style.css", include_in_schema=False)
-def serve_css():
-    return FileResponse(PROJECT_ROOT / "style.css", media_type="text/css")
-
-
-@app.get("/script.js", include_in_schema=False)
-def serve_js():
-    return FileResponse(PROJECT_ROOT / "script.js", media_type="application/javascript")
-
-
-@app.get("/hero.png", include_in_schema=False)
-def serve_hero():
-    return FileResponse(PROJECT_ROOT / "hero.png", media_type="image/png")
+@app.get("/health")
+def health() -> dict[str, str]:
+    retell_key = os.getenv("RETELL_API_KEY", "")
+    return {"status": "ok", "database": "supabase-postgresql", "service": "khetkosh-api",
+            "retell_key_type": "private" if retell_key.startswith("key_") else "public-or-missing",
+            "retell_agent_configured": "yes" if os.getenv("RETELL_AGENT_ID", "") else "no"}

@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@vapi-ai/web": "^3.1.1",
+    "eventemitter3": "^5.0.4",
+    "retell-client-js-sdk": "^3.0.5"
+  }
+}

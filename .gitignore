@@ -1,32 +1,27 @@
-# Environment & Secrets
-.env
+﻿.env
 .env.*
 !.env.example
 backend/.env
 backend/.env.*
 !backend/.env.example
-
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
 .venv/
 backend/.venv/
 venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
 .pytest_cache/
-
-# Local dev databases & uploads
+data/
 *.db
 *.db-wal
 *.db-shm
-*.db-journal
 *.sqlite
 *.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
 backend/uploads/
 backend/data/
-
-# OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
